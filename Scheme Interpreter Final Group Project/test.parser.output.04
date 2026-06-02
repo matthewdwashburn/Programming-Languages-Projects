@@ -1,0 +1,1 @@
+(define curry2 (lambda (f) (lambda (x) (lambda (y) (f x y))))) (define uncurry2 (lambda (f) (lambda (x y) ((f x) y)))) (define mult (lambda (x) (lambda (y) (((curry2 *) x) y)))) ((mult 3) 5) (define compose (lambda (f g) (lambda (x) (f (g x))))) (define negate (lambda (predicate) (lambda (()) (not (predicate x)))))

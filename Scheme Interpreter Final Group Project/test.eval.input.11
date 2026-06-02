@@ -1,0 +1,2 @@
+;; yangs example for failure shoud not allow rewitghting the same var
+(let ())

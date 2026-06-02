@@ -1,0 +1,71 @@
+(define length
+  (lambda (lst)
+    (if (null? lst)
+        0
+        (+ 1 (length (cdr lst))))))
+
+(length (quote ()))
+(length (quote (4 5 6)))
+
+(define append
+  (lambda (lst1 lst2)
+    (if (null? lst1)
+        lst2
+        (cons (car lst1) (append (cdr lst1) lst2)))))
+
+(append (quote (4 5)) (quote (6 7)))
+
+(define reverse
+  (lambda (lst)
+    (if (null? lst)
+        lst
+        (append (reverse (cdr lst)) (cons (car lst) (quote ()))))))
+
+(reverse (quote ()))
+(reverse (quote (1 2 3 4)))
+(reverse (quote (("computer" "science") "is" "awesome")))
+
+(cons 1 (cons 2 3))
+(cons (cons 1 2) (+ 1 2))
+(cons 1 (cons 2 (cons 3 (quote ()))))
+
+(* 8 4)
+
+(define sum
+  (lambda args
+    (if (null? args)
+        0
+        (+ (car args)
+           (car (cdr args))))))
+
+(- 1 12 21)
+
+(eq? 1.0 1)
+
+(define factorial
+(lambda (n)
+  (if (eq? n 0)
+    1
+    (* n (factorial (- n 1))))))
+(factorial 5)
+
+((lambda args (+ (car args))) 12 2 3)
+
+(let* ((x 1)
+         (y (+ x 1)))
+    (+ y x))
+
+(letrec ((factorial 
+          (lambda (n) 
+            (if (eq? n 0) 
+              1 
+              (* n (factorial (- n 1))))))) 
+    (factorial 7))
+
+(cond (#f 12))
+
+(cond (#t 12))
+
+(cond (#f 12) (else 13))
+
+(cond ((eq? 12 13) 14))

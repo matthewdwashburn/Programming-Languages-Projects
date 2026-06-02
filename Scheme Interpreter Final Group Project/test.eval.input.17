@@ -1,0 +1,18 @@
+(define n 42)
+(define d 3.14)
+(define s "hello world")
+(define b #t)
+n
+d
+s
+b
+
+(define xs (quote (1 2 3)))
+xs
+(quote (a b c))
+(quote ())
+
+(define x 100)
+(let ((x 5)) x)
+x
+(let ((y x)) y)

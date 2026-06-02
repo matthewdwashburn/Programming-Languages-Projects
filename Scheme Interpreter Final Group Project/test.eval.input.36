@@ -1,0 +1,9 @@
+(append (quote (10 12)) (quote (13 15)))
+
+(define range
+  (lambda (n)
+    (if (zero? n)
+        (quote ())
+        (append (range (- n 1)) (list n)))))
+
+(range 10)

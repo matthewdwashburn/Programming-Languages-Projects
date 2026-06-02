@@ -1,0 +1,22 @@
+(define a (quote (1 2 3)))
+a
+(define b (quote (1 2 3)))
+b
+(define c (quote (3 2 1)))
+c
+
+(let ((a (quote (1 2)))
+      (b (quote (1 2)))
+      (c (quote (3 2))))
+    (equal? a b)
+    (equal? b a)
+    (equal? a c))
+
+
+(equal? a b)
+(equal? b a)
+(equal? a c)
+
+(eq? a b)
+(eq? b a)
+(eq? a c)

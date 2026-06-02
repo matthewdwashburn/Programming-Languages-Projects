@@ -1,0 +1,6 @@
+(car (quote (1 2 3)))
+(cdr (quote (1 2 3)))
+(car (quote (a b c)))
+(cdr (quote (a)))
+(car (quote ((1 2) 3)))
+(cdr (quote ((1 2) 3 4)))

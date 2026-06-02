@@ -1,0 +1,63 @@
+;; Returns an infinite lazy-list
+(define lazy-infinite-range
+  (lambda (a)
+    (cons a
+          (lambda () (lazy-infinite-range (+ a 1))))))
+
+(define x (lazy-infinite-range 2))
+
+;; Returns the first n items in the lazy list
+(define first-n
+  (lambda (llst n)
+    (cond ((null? llst) (quote ()))
+          ((= n 0) (quote ()))
+          (else (cons (car llst)
+                      (first-n ((cdr llst)) (- n 1)))))))
+
+;; Returns the nth item in the lazy list
+(define nth
+  (lambda (llst n)
+    (cond ((null? llst) #f)
+          ((= n 1) (car llst))
+          (else (nth ((cdr llst)) (- n 1))))))
+
+;; Filters the lazy lists
+(define lazy-filter
+  (lambda (predicate llst)
+    (if (null? llst)
+        (quote ())
+        (if (predicate (car llst))
+            (cons (car llst)
+                  (lambda () (lazy-filter predicate ((cdr llst)))))
+            (lazy-filter predicate ((cdr llst)))))))
+
+;;; Start of new code
+
+;; Checks if n divides d
+(define not-divisible?
+  (lambda (d n)
+    (not (= (modulo d n) 0))))
+
+;; Curried version of not-divisible?
+(define not-divisible-by
+  (lambda (d)
+    (lambda (n)
+      (not-divisible? n d))))
+
+;; Returns a lazy list with the next prime number in the first place of pair
+;; and lazy-list containing all numbers not divisible by the first number in pair
+;; (plus not divisible by all numbers before it)
+(define sieve
+  (lambda (llst)
+    (cons (car llst)
+          (lambda ()
+            (sieve
+             (lazy-filter
+              (not-divisible-by (car llst)) ((cdr llst))))))))
+
+;; Runs sieve function
+(define primes
+  (lambda ()
+    (sieve (lazy-infinite-range 2))))
+
+(first-n (primes) 5)

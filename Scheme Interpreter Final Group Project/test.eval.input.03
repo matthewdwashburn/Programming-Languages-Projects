@@ -1,0 +1,4 @@
+(let ((tofu "delicious")
+      (egg (quote tofu))
+      (healthy #f))
+  (if healthy tofu egg))

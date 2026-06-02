@@ -1,0 +1,7 @@
+(if #t 1 2)
+(if #f 1 2)
+(if #t (quote yes) (quote no))
+(if #f (quote yes) (quote no))
+(if #t 7 (quote bad))
+(if #f (quote bad) 9)
+(if #f 1)

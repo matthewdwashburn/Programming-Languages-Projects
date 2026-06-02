@@ -1,0 +1,3 @@
+(null? (quote ()))
+(null? (quote (1 2)))
+(null? 5)

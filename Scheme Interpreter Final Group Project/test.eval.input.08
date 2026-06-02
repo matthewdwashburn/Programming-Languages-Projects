@@ -1,0 +1,6 @@
+(let ((x 5)) x)
+(let ((x 5) (y 8)) y)
+(let ((x 5) (y 8)) x)
+(let ((x 5)) (if #t x 0))
+(let ((x (quote a))) x)
+(let ((x (quote (1 2 3)))) x)

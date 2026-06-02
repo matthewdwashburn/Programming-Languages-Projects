@@ -1,0 +1,7 @@
+(define not (lambda (bool) (if bool #f #t)))
+
+(not #t)
+(not #f)
+(not 7)
+(not (not #t))
+(not (not #f))

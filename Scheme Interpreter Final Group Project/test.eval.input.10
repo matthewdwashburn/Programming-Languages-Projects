@@ -1,0 +1,4 @@
+(let ((x 5)) (if #t x 2))
+(let ((x (quote (a b c)))) x)
+(if #f (quote bad) (quote good))
+(quote ((x 5) (y 7)))

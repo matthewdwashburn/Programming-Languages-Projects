@@ -1,0 +1,10 @@
+a
+(a b c)
+1
+2
+5
+8
+9
+5
+(3)
+evaluation error: Must be a closure

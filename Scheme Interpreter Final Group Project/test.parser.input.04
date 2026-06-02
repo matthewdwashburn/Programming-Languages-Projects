@@ -1,0 +1,33 @@
+;; This is like from scheme HW1 
+;;takes in 2-parameater function and returns a curried version of that function.
+(define curry2
+  (lambda (f)
+    (lambda (x)
+      (lambda (y)
+        (f x y)))))
+
+;;Takes a curried 2-parameter function and returns a normal Scheme uncurried version of that function.
+(define uncurry2
+  (lambda (f)
+    (lambda (x y)
+      ((f x) y))))
+
+;;multiplies using curry2
+(define mult
+  (lambda (x)
+    (lambda (y)
+       (((curry2 *)x)y))))
+
+((mult 3) 5)
+
+;;Takes two 1-parameter functions f and g and returns a function that is f composed with g
+(define compose
+  (lambda (f g)
+    (lambda (x)
+      (f (g x)))))
+
+;;Takes a 1-parameter predicate predicate and returns a predicate that is the negation of predicate.
+(define negate
+  (lambda (predicate)
+    (lambda (())
+      (not (predicate x)))))
